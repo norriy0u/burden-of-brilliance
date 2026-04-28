@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>The Burden of Brilliance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Audio Control -->
+  <button id="btn-audio" class="audio-toggle">🧠 Audio: OFF</button>
+
+  <!-- Screens Container -->
+  <main id="app-container">
+    
+    <!-- Intro Screen -->
+    <section id="screen-intro" class="screen active screen-intro">
+      <div class="intro-content">
+        <div class="brain-icon">🧠</div>
+        <h1 class="title">THE BURDEN OF BRILLIANCE</h1>
+        <p class="subtitle">How anxious are you, really? Science will now judge you.</p>
+        <div class="stats">
+          Participants burned out so far: <span id="burnout-count">0</span>
+        </div>
+        <button id="btn-start" class="btn-primary">BEGIN THE ASSESSMENT 📋</button>
+      </div>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section id="screen-quiz" class="screen hidden">
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <span id="question-number">Q1/12</span>
+        </div>
+        <h2 id="question-text" class="question-text">Question goes here?</h2>
+        <div id="options-container" class="options-grid">
+          <!-- Options generated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading Screen -->
+    <section id="screen-loading" class="screen hidden">
+      <div class="loading-content">
+        <div class="brain-icon fast-spin">🧠</div>
+        <h2>CALCULATING ANXIETY...</h2>
+        <p>Consulting the academic chaos gods...</p>
+      </div>
+    </section>
+
+    <!-- Report Screen -->
+    <section id="screen-report" class="screen hidden">
+      <div class="report-wrapper" id="report-canvas-area">
+        <header class="report-header">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='50' height='50'><text y='40' font-size='40'>📜</text></svg>" alt="Logo" class="report-logo">
+          <div class="report-org">
+            <h2>OFFICIAL ANXIETY ASSESSMENT REPORT 📋</h2>
+            <p>Department of Internal Screaming & Academic Dread</p>
+          </div>
+        </header>
+        
+        <div class="report-meta">
+          <div class="meta-row"><span>Date:</span> <span id="report-date"></span></div>
+          <div class="meta-row"><span>Case ID:</span> <span id="report-id"></span></div>
+          <div class="meta-row"><span>Patient:</span> The Person Screaming Internally</div>
+        </div>
+        
+        <div class="score-section">
+          <div class="score-box">
+            <h3>TOTAL SCORE</h3>
+            <div id="report-score" class="score-number">--/48</div>
+          </div>
+          <div class="title-box">
+            <h3 id="report-title-text" class="badge">--</h3>
+            <p id="report-percentile" class="percentile">--</p>
+          </div>
+        </div>
+
+        <div class="diagnosis-box">
+          <h3>CLINICAL DIAGNOSIS</h3>
+          <p id="report-diagnosis">--</p>
+        </div>
+
+        <div class="prescription-box">
+          <h3>MANDATORY PRESCRIPTIONS (Rx)</h3>
+          <ul id="report-prescriptions">
+            <!-- JS populated -->
+          </ul>
+        </div>
+
+        <div class="charts-section">
+          <div class="chart-container">
+            <canvas id="chart1"></canvas>
+          </div>
+          <div class="chart-container doughnut">
+            <canvas id="chart2"></canvas>
+          </div>
+        </div>
+        
+        <div class="meme-caption" id="report-meme">
+          <!-- JS populated -->
+        </div>
+      </div>
+      
+      <div class="action-footer no-print">
+        <button id="btn-download" class="btn-primary">📥 Download My Report</button>
+        <button id="btn-share" class="btn-secondary">🔗 Share My Diagnosis</button>
+        <button id="btn-restart" class="btn-text">Take it again (why?)</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
